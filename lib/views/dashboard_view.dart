@@ -1,4 +1,3 @@
-import 'package:classwork2/views/arithmetic_screen_view.dart';
 import 'package:flutter/material.dart';
 
 class DashboardView extends StatefulWidget {
@@ -8,56 +7,54 @@ class DashboardView extends StatefulWidget {
   State<DashboardView> createState() => _DashboardViewState();
 }
 
-
-
 class _DashboardViewState extends State<DashboardView> {
   @override
   Widget build(BuildContext context) {
-    return  Scaffold(
+    return Scaffold(
+      appBar: AppBar(title: Text("Dashboard Screen"), centerTitle: true),
+      body: Padding(
+        padding: const EdgeInsets.all(18.0),
+        child: Column(
+        
+          children: [
+            ElevatedButton(
+              onPressed: () {
+                Navigator.pushNamed(context, '/arithmetic');
+              },
+              child: const Text("Arithmetic Screen"),
+            ),
+            SizedBox(height: 10),
 
-        appBar: AppBar(title: Text("Dashboard Screen"),centerTitle: true,) ,
-        body: Column(
-
-            children: [
-
-                ElevatedButton(onPressed: (){
-
-                    Navigator.pushNamed(context, '/arithmetic');
-
-                }, child: const Text("Arithmetic Screen")),
-
-                ElevatedButton(onPressed: (){
-                    Navigator.pushNamed(context, '/automorphic');
-                }, child: Text("Automorphic Screen")),
-
-                ElevatedButton(onPressed: (){
-                    Navigator.pushNamed(context, '/armstrong');
-                }, child: const Text("Armstrong Screen")),
-
-                ElevatedButton(onPressed: (){
-                    Navigator.pushNamed(context, '/palidrome');
-                }, child: const Text("Palidrom Screen")),
-
-                ElevatedButton(onPressed: (){
-                    Navigator.pushNamed(context, "/student");
-                }, child: Text("Student Screen"))
-
-  
-
-
-
-
-            ],
-
-
+            ElevatedButton(
+              onPressed: () {
+                Navigator.pushNamed(context, '/automorphic');
+              },
+              child: Text("Automorphic Screen"),
+            ),
+            SizedBox(height: 10),
+            ElevatedButton(
+              onPressed: () {
+                Navigator.pushNamed(context, '/armstrong');
+              },
+              child: const Text("Armstrong Screen"),
+            ),
+            SizedBox(height: 10),
+            ElevatedButton(
+              onPressed: () {
+                Navigator.pushNamed(context, '/palidrome');
+              },
+              child: const Text("Palidrom Screen"),
+            ),
+            SizedBox(height: 10),
+            ElevatedButton(
+              onPressed: () {
+                Navigator.pushNamed(context, "/student");
+              },
+              child: Text("Student Screen"),
+            ),
+          ],
         ),
-
-
-
+      ),
     );
   }
 }
-
-
-
-

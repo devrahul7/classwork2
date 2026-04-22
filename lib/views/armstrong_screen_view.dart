@@ -10,6 +10,7 @@ class ArmstrongScreenView extends StatelessWidget {
       appBar: AppBar(title: Text("Armstrong Screen"),centerTitle: true,) ,
       body: Column(
         children: [
+          
 
           
         ],

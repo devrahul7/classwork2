@@ -25,7 +25,6 @@ double modulusresult=0;
     return  Scaffold(
       appBar: AppBar(title: Text("Arithmetic Screen"),centerTitle: true,),
       body: Column(
-
         children: [
           Padding(
             padding: const EdgeInsets.all(8.0),
@@ -35,7 +34,12 @@ double modulusresult=0;
               firstNum = double.parse(value);
             },
               decoration: InputDecoration(labelText: "Enter First Num",border: OutlineInputBorder()),
-            
+            validator: (value) {
+              if (value == null){
+                return "please enter first num";
+              }
+              return null;
+            },
             
             ),
           ),
@@ -50,7 +54,12 @@ double modulusresult=0;
             },
               decoration: InputDecoration(labelText: "Enter Second Number",border: OutlineInputBorder()),
             
-            
+            validator: (value) {
+              if (value ==null){
+                return  "enter 2nd comp";
+              }
+              return null;
+            },
             
             ),
           ),
@@ -60,7 +69,6 @@ double modulusresult=0;
 
     ElevatedButton(onPressed: (){
 
-    
     ArithmeticScreenModel am = ArithmeticScreenModel(
       firstNum: firstNum, 
       secondNum: secondNum,);
@@ -73,7 +81,7 @@ double modulusresult=0;
 
           Text("addresult : $addresult"),
 
-          ElevatedButton(onPressed: (){
+      ElevatedButton(onPressed: (){
             ArithmeticScreenModel am =ArithmeticScreenModel(firstNum: firstNum, secondNum: secondNum);
 
             setState(() {
@@ -105,6 +113,7 @@ double modulusresult=0;
             setState(() {
               modulusresult = am.modulus();
             });
+            
           }, child: Text("Modulus")),Text("Modulus result % : $modulusresult")
 
 
