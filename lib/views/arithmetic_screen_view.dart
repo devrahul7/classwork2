@@ -12,7 +12,11 @@ class _ArithmeticScreenViewState extends State<ArithmeticScreenView> {
 double firstNum=0;
 
 double secondNum=0;
-double result=0;
+double addresult=0;
+double subtractresult=0;
+double multiplicationresult=0;
+double divisionresult=0;
+double modulusresult=0;
 
  late ArithmeticScreenModel am;
 
@@ -61,13 +65,47 @@ double result=0;
       firstNum: firstNum, 
       secondNum: secondNum,);
       setState(() {
-        result =am.add();
+        addresult =am.add();
       });
 
           }, child: Text("Add")),
           SizedBox(height: 4,),
 
-          Text("result : $result")
+          Text("addresult : $addresult"),
+
+          ElevatedButton(onPressed: (){
+            ArithmeticScreenModel am =ArithmeticScreenModel(firstNum: firstNum, secondNum: secondNum);
+
+            setState(() {
+              subtractresult = am.subtract();
+            });
+
+          }, child: Text("Subtract")),
+          Text("subtractresult: $subtractresult"),
+
+          ElevatedButton(onPressed: (){
+            ArithmeticScreenModel am =ArithmeticScreenModel(firstNum: firstNum, secondNum: secondNum);
+
+            setState(() {
+              multiplicationresult = am.multiplication();
+            });
+          }, child: Text("Multiplication")),Text("Multiplication result $multiplicationresult"),
+
+          ElevatedButton(onPressed: (){
+            ArithmeticScreenModel am =ArithmeticScreenModel(firstNum: firstNum, secondNum: secondNum);
+
+            setState(() {
+              divisionresult = am.divide();
+            });
+          }, child: Text("Divide")),Text("Division result $divisionresult"),
+
+          ElevatedButton(onPressed: (){
+            ArithmeticScreenModel am = ArithmeticScreenModel(firstNum: firstNum, secondNum: secondNum);
+
+            setState(() {
+              modulusresult = am.modulus();
+            });
+          }, child: Text("Modulus")),Text("Modulus result % : $modulusresult")
 
 
 
